@@ -1,5 +1,5 @@
 using UnityEngine;
-using System.Collections.Generic;
+using System.Collections;
 using TMPro;
 
 public class HeroStateMachine : MonoBehaviour
@@ -60,23 +60,12 @@ public class HeroStateMachine : MonoBehaviour
                     heroTurn();
                 break;
                 case(HeroPhase.EXECUTE):
-                    ABPanel.SetActive(false);
-                    //BSM.dialougeBoxBG.SetActive(true);
-
-                    /*BSM.queuedActionList.Sort((a, b) => a.user.speed.CompareTo(b.user.speed));
-                    BSM.queuedActionList.Reverse();
-                    while (BSM.queuedActionList.Count > 0)
-                    {
-                        Debug.Log(BSM.queuedActionList[0].user.charName + "'s speed: " + BSM.queuedActionList[0].user.speed);
-                        BSM.queuedActionList[0].action.Execute(BSM.queuedActionList[0].user, BSM.queuedActionList[0].target);
-                        BSM.queuedActionList.RemoveAt(0);
-                    }*/
-                    BSM.StartCoroutine(BSM.ExecuteActions());
-                    
-                    currentPhase = HeroPhase.END;
+                    currentPhase = HeroPhase.PLANNING; // Temporary holding phase
+                    StartCoroutine(executeHeroTurn());
                 break;
                 case(HeroPhase.END):
-                    BSM.battleState = BattleStateMachine.BattleStates.ENEMY;
+                    //BSM.battleState = BattleStateMachine.BattleStates.ENEMY;
+                    BSM.handle_states(BattleStateMachine.BattleStates.ENEMY);
                     Debug.Log(currentPhase);
                     currentPhase = HeroPhase.START;
                 break;
@@ -157,5 +146,15 @@ public class HeroStateMachine : MonoBehaviour
         BSM.updateNameplate();
         heroIndex++;
         heroTurn();
+    }
+
+    IEnumerator executeHeroTurn()
+    {
+        ABPanel.SetActive(false);
+
+        yield return BSM.StartCoroutine(BSM.ExecuteActions());
+
+        Debug.Log("...");
+        currentPhase = HeroPhase.END;
     }
 }

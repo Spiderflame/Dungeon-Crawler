@@ -77,7 +77,7 @@ public class BaseChar : MonoBehaviour
         }
         else if(stage < 0f)
         {
-            return 2f / (stage + 2f);
+            return 2f / (Mathf.Abs(stage) + 2f);
         }
         else
         {

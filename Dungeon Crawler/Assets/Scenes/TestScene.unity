@@ -842,6 +842,7 @@ MonoBehaviour:
   target: {fileID: 0}
   BSM: {fileID: 669654363}
   enemy: {fileID: 270757725}
+  enemyIndex: 0
   currentPhase: 0
 --- !u!1 &401959132
 GameObject:
@@ -1146,6 +1147,7 @@ MonoBehaviour:
   - {fileID: 911869559}
   enemyList:
   - {fileID: 270757725}
+  - {fileID: 2133864875}
   queuedActionList: []
   nameplatePrefab: {fileID: 3678583365574606909, guid: b6d80a8a9b17b964a8f449d1d547f0f1, type: 3}
   nameplateParent: {fileID: 1313747409}
@@ -1881,6 +1883,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 270757724}
+  - {fileID: 2133864874}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1082695402
@@ -3691,6 +3694,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2111644248}
   m_CullTransparentMesh: 1
+--- !u!1 &2133864873
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2133864874}
+  - component: {fileID: 2133864875}
+  m_Layer: 0
+  m_Name: Enemy2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2133864874
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2133864873}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1036651581}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2133864875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2133864873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48dc4162e8e17e04482b960864e996da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkeletonEnemy
+  charName: 
+  baseHP: 0
+  currHP: 0
+  baseMP: 0
+  currMP: 0
+  mind: 0
+  body: 0
+  speed: 0
+  level: 0
+  status: 
+  attackBuffStage: 0
+  defenseBuffStage: 0
+  speedBuffStage: 0
 --- !u!1 &2136594381
 GameObject:
   m_ObjectHideFlags: 0

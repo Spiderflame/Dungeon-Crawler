@@ -95,23 +95,23 @@ public class BattleStateMachine : MonoBehaviour
         
         while (queuedActionList.Count > 0)
         {
-            Debug.Log(queuedActionList[0].user.charName + "'s speed: " + queuedActionList[0].user.speed);
+            var CA = queuedActionList[0];
             
-            string[] m = {queuedActionList[0].user.charName + queuedActionList[0].action.desc + queuedActionList[0].target.charName};
-
+            Debug.Log(CA.user.charName + " has choosen " + CA.action + " on " + CA.target);
+            Debug.Log(CA.user.charName + "'s speed: " + CA.user.speed);
+            
+            string[] m = {CA.user.charName + CA.action.desc + CA.target.charName};
 
             dialougeBox.GetComponent<DialougeScript>().DisplayMessage(m);
 
             yield return new WaitUntil(() => dialougeBox.GetComponent<DialougeScript>().getTextDone());
 
-            queuedActionList[0].action.Execute(queuedActionList[0].user, queuedActionList[0].target);
+            CA.action.Execute(CA.user, CA.target);
             
-            queuedActionList.RemoveAt(0);
-
-            
-
-            Debug.Log("Actions Completed");
+            queuedActionList.Remove(CA);
         }
+
+        Debug.Log("Actions Completed");
     }
 
 }

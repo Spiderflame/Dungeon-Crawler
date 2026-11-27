@@ -5,7 +5,7 @@ public static class ActionDatabase
 {
     public static BaseAttack basicSlash = new BaseAttack("Normal Attack", " slashes ", BaseAttack.DamageType.SLASH, 1f, 0);
 
-    public static BaseAttack basicBash = new BaseAttack("Normal Attack", " basehes ", BaseAttack.DamageType.BASH, 1f, 0);
+    public static BaseAttack basicBash = new BaseAttack("Normal Attack", " bashes ", BaseAttack.DamageType.BASH, 1f, 0);
 
     public static BaseAttack basicPierce = new BaseAttack("Normal Attack", " piereces ", BaseAttack.DamageType.PIERCE, 1f, 0);
     
