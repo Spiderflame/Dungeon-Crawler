@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine.Rendering;
 using TMPro;
 using System.Collections;
+using Unity.Mathematics;
+using Unity.VisualScripting;
 
 public class BattleStateMachine : MonoBehaviour
 {
@@ -31,7 +33,8 @@ public class BattleStateMachine : MonoBehaviour
     public GameObject dialougeBoxBG;
 
     public TMP_Text battleText;
-
+    public GameObject combatCanvas;
+    public GameObject combatObjects;
 
 
     void Start()
@@ -60,9 +63,13 @@ public class BattleStateMachine : MonoBehaviour
             break;
             case(BattleStates.WIN):
                 //Win Screen
+                Debug.Log("VICTORY");
+                exitCombat();
             break;
             case(BattleStates.LOSE):
                 //Game Over
+                Debug.Log("GAMER OVAR");
+                exitCombat();
             break;
         }
     }
@@ -88,6 +95,43 @@ public class BattleStateMachine : MonoBehaviour
         }
     }
 
+    public void winOrLose()
+    {
+        int dead = 0;
+        
+        foreach(BaseChar H in heroList)
+        {
+            if (H.isDead)
+            {
+                dead++;
+            }
+        }
+        if(dead >= heroList.Count)
+        {
+            //If all players are dead
+            StopAllCoroutines();
+            handle_states(BattleStates.LOSE);
+            return;
+        }
+        
+        dead = 0;
+
+         foreach(BaseChar E in enemyList)
+        {
+            if (E.isDead)
+            {
+                dead++;
+            }
+        }
+        if(dead >= enemyList.Count)
+        {
+            //If all players are dead
+            StopAllCoroutines();
+            handle_states(BattleStates.WIN);
+            return;
+        }
+    }
+
     public IEnumerator ExecuteActions()
     {
         queuedActionList.Sort((a, b) => a.user.speed.CompareTo(b.user.speed));
@@ -109,9 +153,39 @@ public class BattleStateMachine : MonoBehaviour
             CA.action.Execute(CA.user, CA.target);
             
             queuedActionList.Remove(CA);
+
+            Debug.Log("Checking win or lose...");
+            winOrLose();
+            if((battleState != BattleStates.HERO) && (battleState != BattleStates.ENEMY))
+            {
+                break;
+            }
         }
 
         Debug.Log("Actions Completed");
     }
 
+    public void exitCombat()
+    {
+        //Destroy player text panels
+        foreach(PlayerNameplate PN in playerNameplates)
+        {
+            Destroy(PN.nameplate.gameObject);
+        }
+        playerNameplates.Clear();
+
+        //Hide Combat Canvas
+        combatCanvas.SetActive(false);
+
+        //Destroy Enemey (Save Exp before this or give from here)
+        foreach (BaseChar E in enemyList)
+        {
+            Destroy(E.gameObject);
+        }
+        enemyList.Clear();
+
+        //Hide Combat Objects
+        combatObjects.SetActive(false);
+        Debug.Log("Exited combat");
+    }
 }

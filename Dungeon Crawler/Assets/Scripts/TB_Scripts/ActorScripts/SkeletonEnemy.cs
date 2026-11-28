@@ -11,7 +11,7 @@ public class SkeletonEnemy : BaseChar
     public void initialize()
     {
         charName = "Skeleton";
-        mind = 3;
+        mind = 100;
         body = 15;
         speed = 3;
         level = 3;

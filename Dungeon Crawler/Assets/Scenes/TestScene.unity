@@ -592,8 +592,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 401959133}
-  - {fileID: 2009932210}
-  - {fileID: 911869558}
+  - {fileID: 823028361}
+  - {fileID: 1169982768}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &270757723
@@ -650,6 +650,7 @@ MonoBehaviour:
   speed: 0
   level: 0
   status: 
+  isDead: 0
   attackBuffStage: 0
   defenseBuffStage: 0
   speedBuffStage: 0
@@ -898,6 +899,7 @@ MonoBehaviour:
   speed: 0
   level: 0
   status: 
+  isDead: 0
   attackBuffStage: 0
   defenseBuffStage: 0
   speedBuffStage: 0
@@ -1143,11 +1145,10 @@ MonoBehaviour:
   battleState: 0
   heroList:
   - {fileID: 401959134}
-  - {fileID: 2009932211}
-  - {fileID: 911869559}
+  - {fileID: 823028362}
+  - {fileID: 1169982769}
   enemyList:
   - {fileID: 270757725}
-  - {fileID: 2133864875}
   queuedActionList: []
   nameplatePrefab: {fileID: 3678583365574606909, guid: b6d80a8a9b17b964a8f449d1d547f0f1, type: 3}
   nameplateParent: {fileID: 1313747409}
@@ -1155,6 +1156,8 @@ MonoBehaviour:
   dialougeBox: {fileID: 1439321248}
   dialougeBoxBG: {fileID: 2100612667}
   battleText: {fileID: 0}
+  combatCanvas: {fileID: 2080488338}
+  combatObjects: {fileID: 1366429733}
 --- !u!1 &723104317
 GameObject:
   m_ObjectHideFlags: 0
@@ -1476,6 +1479,64 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 737569483859684268, guid: 0e78bad1e9d036249bdc830dccd993ec, type: 3}
   m_PrefabInstance: {fileID: 1082695402}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &823028360
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 823028361}
+  - component: {fileID: 823028362}
+  m_Layer: 0
+  m_Name: Hero2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &823028361
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 823028360}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 217658609}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &823028362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 823028360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c2b2d9c57eab4641b86a7162d773065, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BaseChar
+  charName: Player 2
+  baseHP: 2
+  currHP: 1
+  baseMP: 0
+  currMP: 0
+  mind: 0
+  body: 0
+  speed: 0
+  level: 0
+  status: 
+  isDead: 1
+  attackBuffStage: 0
+  defenseBuffStage: 0
+  speedBuffStage: 0
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1587,63 +1648,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 737569483859684268, guid: 0e78bad1e9d036249bdc830dccd993ec, type: 3}
   m_PrefabInstance: {fileID: 2023228834}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &911869557
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 911869558}
-  - component: {fileID: 911869559}
-  m_Layer: 0
-  m_Name: Hero3
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &911869558
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 911869557}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 217658609}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &911869559
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 911869557}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2c2b2d9c57eab4641b86a7162d773065, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaseChar
-  charName: Archer
-  baseHP: 100
-  currHP: 100
-  baseMP: 20
-  currMP: 8
-  mind: 20
-  body: 10
-  speed: 3
-  level: 5
-  status: 
-  attackBuffStage: 0
-  defenseBuffStage: 0
-  speedBuffStage: 0
 --- !u!1 &943644865
 GameObject:
   m_ObjectHideFlags: 0
@@ -1883,7 +1887,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 270757724}
-  - {fileID: 2133864874}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1082695402
@@ -2022,6 +2025,64 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1169982767
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1169982768}
+  - component: {fileID: 1169982769}
+  m_Layer: 0
+  m_Name: Hero3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1169982768
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169982767}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 217658609}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1169982769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169982767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c2b2d9c57eab4641b86a7162d773065, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BaseChar
+  charName: Player 3
+  baseHP: 2
+  currHP: 1
+  baseMP: 0
+  currMP: 0
+  mind: 0
+  body: 0
+  speed: 0
+  level: 0
+  status: 
+  isDead: 1
+  attackBuffStage: 0
+  defenseBuffStage: 0
+  speedBuffStage: 0
 --- !u!4 &1191253149 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 737569483859684268, guid: 0e78bad1e9d036249bdc830dccd993ec, type: 3}
@@ -3082,63 +3143,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 737569483859684268, guid: 0e78bad1e9d036249bdc830dccd993ec, type: 3}
   m_PrefabInstance: {fileID: 868201276}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2009932209
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2009932210}
-  - component: {fileID: 2009932211}
-  m_Layer: 0
-  m_Name: Hero2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2009932210
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2009932209}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 217658609}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2009932211
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2009932209}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2c2b2d9c57eab4641b86a7162d773065, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaseChar
-  charName: Arthur
-  baseHP: 100
-  currHP: 100
-  baseMP: 20
-  currMP: 5
-  mind: 10
-  body: 20
-  speed: 20
-  level: 5
-  status: 
-  attackBuffStage: 2
-  defenseBuffStage: 0
-  speedBuffStage: 0
 --- !u!1 &2015702733
 GameObject:
   m_ObjectHideFlags: 0
@@ -3694,63 +3698,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2111644248}
   m_CullTransparentMesh: 1
---- !u!1 &2133864873
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2133864874}
-  - component: {fileID: 2133864875}
-  m_Layer: 0
-  m_Name: Enemy2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2133864874
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2133864873}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1036651581}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2133864875
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2133864873}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48dc4162e8e17e04482b960864e996da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkeletonEnemy
-  charName: 
-  baseHP: 0
-  currHP: 0
-  baseMP: 0
-  currMP: 0
-  mind: 0
-  body: 0
-  speed: 0
-  level: 0
-  status: 
-  attackBuffStage: 0
-  defenseBuffStage: 0
-  speedBuffStage: 0
 --- !u!1 &2136594381
 GameObject:
   m_ObjectHideFlags: 0

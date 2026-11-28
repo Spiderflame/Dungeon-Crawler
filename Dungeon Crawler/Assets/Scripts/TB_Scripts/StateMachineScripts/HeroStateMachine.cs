@@ -15,7 +15,6 @@ public class HeroStateMachine : MonoBehaviour
     {
         START,
         PLANNING,
-        DONE,
         EXECUTE,
         END
     }
@@ -47,19 +46,29 @@ public class HeroStateMachine : MonoBehaviour
                     hero = BSM.heroList[heroIndex];
                     foreach(BaseChar H in BSM.heroList)
                     {
-                        H.status = "";
+                        if(!H.isDead){
+                            H.status = "";
+                        } else
+                        {
+                            H.status = "DEAD";
+                        }
                     }
                     BSM.updateNameplate();
                     ABPanel.SetActive(true);
                     currentPhase = HeroPhase.PLANNING;
                 break;
                 case(HeroPhase.PLANNING):
-                
-                break;
-                case(HeroPhase.DONE):
-                    heroTurn();
+                    if(hero != null){
+                        if (hero.isDead)
+                        {
+                            Debug.Log(hero.charName + " is dead");
+                            heroIndex++;
+                            heroTurn();
+                        }
+                    }
                 break;
                 case(HeroPhase.EXECUTE):
+                    hero = null;
                     currentPhase = HeroPhase.PLANNING; // Temporary holding phase
                     StartCoroutine(executeHeroTurn());
                 break;
@@ -120,6 +129,7 @@ public class HeroStateMachine : MonoBehaviour
         
         //TODO: add run functionality
         AddActionQueue(hero, null, hero, "ESCAPE");
+        BSM.exitCombat();
     }
     #endregion
     
@@ -154,7 +164,6 @@ public class HeroStateMachine : MonoBehaviour
 
         yield return BSM.StartCoroutine(BSM.ExecuteActions());
 
-        Debug.Log("...");
         currentPhase = HeroPhase.END;
     }
 }

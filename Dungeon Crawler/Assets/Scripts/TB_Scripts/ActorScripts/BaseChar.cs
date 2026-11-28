@@ -22,6 +22,7 @@ public class BaseChar : MonoBehaviour
     #endregion
 
     public string status = "";//only used for Heros
+    public bool isDead = false;
 
     #region Buff Stages
     // Buff stages
@@ -47,16 +48,18 @@ public class BaseChar : MonoBehaviour
     public void takeDamage(float damageAmount)
     {
         currHP -= damageAmount;
+
+        if (currHP <= 0)
+        {
+            isDead = true;
+            status = "DEAD";
+            currHP = 0;
+        }
     }
 
     public void heal(float healAmount)
     {
         currHP += healAmount;
-    }
-
-    public bool isDead()
-    {
-        return currHP <= 0;
     }
 
     public float getResistance(BaseAttack.DamageType element)

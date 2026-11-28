@@ -42,13 +42,24 @@ public class EnemyStateMachine : MonoBehaviour
                     {
                         currentPhase = EnemyPhase.PLANNING;
                         Debug.Log("Out of list");
+                        Debug.Log(enemyIndex);
                     }
                     else
                     {
                         enemy = BSM.enemyList[enemyIndex];
-                        Debug.Log(enemy.charName + "'s turn!");
-                        ChooseAction();
-                        enemyIndex++;
+                        if (enemy.isDead)
+                        {
+                            Debug.Log(enemy.charName + " is dead");
+                            enemyIndex++;
+                        }
+                        else
+                        {
+                            Debug.Log(enemy.charName + "'s turn!");
+                            ChooseAction();
+                            enemyIndex++;
+                        }
+                        //TODO: Prevent if all players are dead
+                        //TODO: Seperate action and target
                     }
                 break;
                 case(EnemyPhase.PLANNING):
@@ -66,16 +77,24 @@ public class EnemyStateMachine : MonoBehaviour
 
     void ChooseAction()
     {
-        target = BSM.heroList[Random.Range(0, BSM.heroList.Count)];//Need to distinguish between buffs and attacks
+        target = BSM.heroList[Random.Range(0, BSM.heroList.Count)]; 
+        //Need to distinguish between buffs and attacks
+        while (target.isDead)
+        {
+            target = BSM.heroList[Random.Range(0, BSM.heroList.Count)];
+            //need to stop/ never run this if all enemies are dead
+        }
         
-        int num = Random.Range(0, enemy.actions.Count);
+        int num;
+        num = Random.Range(0, enemy.actions.Count);
+
         BaseAction currAction = enemy.actions[num];
         //Debug.Log(enemy.charName + " has choosen " + currAction.actionName + " on " + target.charName);
         
         BSM.queuedActionList.Add(new QueuedAction(enemy, currAction, target));
         
         //currAction.Execute(enemy, target);
-        Debug.Log("Choosing action...");
+        //Debug.Log("Choosing action...");
         StartCoroutine(executeEnemyTurn());
         BSM.updateNameplate();
     }
