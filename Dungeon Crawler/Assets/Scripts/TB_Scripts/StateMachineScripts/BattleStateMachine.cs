@@ -144,7 +144,14 @@ public class BattleStateMachine : MonoBehaviour
             Debug.Log(CA.user.charName + " has choosen " + CA.action + " on " + CA.target);
             Debug.Log(CA.user.charName + "'s speed: " + CA.user.speed);
             
-            string[] m = {CA.user.charName + CA.action.desc + CA.target.charName};
+            string[] m;
+            if(CA.user == CA.target){
+                m = new string[] {CA.user.charName + CA.action.desc};
+            }
+            else
+            {
+                m = new string[] {CA.user.charName + CA.action.desc + CA.target.charName};
+            }
 
             dialougeBox.GetComponent<DialougeScript>().DisplayMessage(m);
 

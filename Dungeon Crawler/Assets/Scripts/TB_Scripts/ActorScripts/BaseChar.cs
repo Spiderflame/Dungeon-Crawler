@@ -23,6 +23,7 @@ public class BaseChar : MonoBehaviour
 
     public string status = "";//only used for Heros
     public bool isDead = false;
+    public bool isBlocking = false; //halves damage if is blocking
 
     #region Buff Stages
     // Buff stages
@@ -44,10 +45,19 @@ public class BaseChar : MonoBehaviour
     public List<BaseAction> actions = new List<BaseAction>();
 
     public BaseAttack basicAttack = ActionDatabase.basicBash; //only used for Heros
+    public DefendAction baseDefend = ActionDatabase.defend;
+    public RunAction baseRun = ActionDatabase.runAway;
 
     public void takeDamage(float damageAmount)
     {
-        currHP -= damageAmount;
+        if (!isBlocking)
+        {
+            currHP -= damageAmount;
+        }
+        else
+        {
+            currHP -= Mathf.Ceil(damageAmount/2f);
+        }
 
         if (currHP <= 0)
         {
@@ -89,5 +99,5 @@ public class BaseChar : MonoBehaviour
         
     }
 
-    
+
 }

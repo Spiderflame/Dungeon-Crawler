@@ -46,6 +46,7 @@ public class HeroStateMachine : MonoBehaviour
                     hero = BSM.heroList[heroIndex];
                     foreach(BaseChar H in BSM.heroList)
                     {
+                        H.isBlocking = false; //Doesn't take half damage
                         if(!H.isDead){
                             H.status = "";
                         } else
@@ -119,17 +120,24 @@ public class HeroStateMachine : MonoBehaviour
     {
         Debug.Log("Defend Button");
         
-        //TODO: add defend functionality
-        AddActionQueue(hero, null, hero, "DEFEND");
+        //Halves damage to target
+        AddActionQueue(hero, hero.baseDefend, hero, "DEFEND");
     }
 
     public void runButton()
     {
         Debug.Log("Run Button");
-        
+    
         //TODO: add run functionality
-        AddActionQueue(hero, null, hero, "ESCAPE");
-        BSM.exitCombat();
+        AddActionQueue(hero, hero.baseRun, hero, "ESCAPE");
+    }
+    
+    public void magicButton()
+    {
+        Debug.Log("Spell Button");
+
+        //TODO: Add opening for spell menu
+        //TODO: Add a function which allows selleceted spell to be added to action Queu
     }
     #endregion
     

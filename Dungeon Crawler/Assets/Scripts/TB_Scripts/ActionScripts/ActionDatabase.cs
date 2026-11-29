@@ -12,4 +12,8 @@ public static class ActionDatabase
     public static BaseAttack hotBreath = new BaseAttack("Hot Breath", "'s breath burns ", BaseAttack.DamageType.FIRE, 1.5f, 15);
 
     public static BaseAttack coldTouch = new BaseAttack("Cold Touch", "'s cold touch freezes ", BaseAttack.DamageType.ICE, 1.5f, 15);
+
+    public static DefendAction defend = new DefendAction("Defnd", " braces self");
+
+    public static RunAction runAway = new RunAction("Run", " tries to run away");
 }

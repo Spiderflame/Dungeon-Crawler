@@ -27,10 +27,20 @@ public class BaseAttack : BaseAction
     }
 
     //Checks if an attack will hit (using player accuracy vs enemy evasion) if so returns true
-    public bool attackHits()
+    public bool attackHits(BaseChar user, BaseChar target)
     {
-        
-        return true;
+        float r = Random.Range(1,100);
+        float hitChance = (float)user.speed - (float)target.speed + 90f;
+
+        if (r >= 1 && r <= hitChance)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+
     }
 
     //Calculates damage for a physical attack
@@ -71,7 +81,14 @@ public class BaseAttack : BaseAction
 
         float damage = CalculatePhysAttackDamage(user, target);
         Debug.Log("Damage: " + damage);
-        target.takeDamage(damage);
-        Debug.Log("Target HP Left: " + target.currHP);
+        if (attackHits(user, target))
+        {
+            target.takeDamage(damage);
+            Debug.Log("Target HP Left: " + target.currHP);
+        }
+        else
+        {
+            Debug.Log("Attack Missed");
+        }
     }
 }
