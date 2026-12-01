@@ -5,9 +5,27 @@ public static class EnemyDatabase
     public static void Skeleton(BaseChar ch)
     {
         ch.charName = "Skeleton";
-        ch.mind = 100;
+        ch.mind = 5;
         ch.body = 15;
         ch.speed = 3;
+        ch.level = 3;
+        ch.baseHP = 50;
+        ch.currHP = ch.baseHP;
+        ch.baseMP = 10;
+        ch.currMP = ch.baseMP;
+        ch.status = "wait";
+
+        ch.actions.Add(ActionDatabase.basicBash);
+        ch.actions.Add(ActionDatabase.hotBreath);
+        ch.actions.Add(ActionDatabase.coldTouch);
+    }
+
+    public static void Goblin(BaseChar ch)
+    {
+        ch.charName = "Goblin";
+        ch.mind = 8;
+        ch.body = 10;
+        ch.speed = 5;
         ch.level = 3;
         ch.baseHP = 50;
         ch.currHP = ch.baseHP;

@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using TMPro;
+using UnityEngine.UIElements;
 
 public class HeroStateMachine : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class HeroStateMachine : MonoBehaviour
     public BaseChar hero;
 
     public int heroIndex;
+
+    public bool isTargeting;
 
     public enum HeroPhase
     {
@@ -25,11 +28,18 @@ public class HeroStateMachine : MonoBehaviour
 
     public GameObject ABPanel;
 
+    //Selected action
+    public BaseAction pendingAction;
+    //Selected target
+    public BaseChar pendingTarget;
+    //Pending status text
+    public string pendingStatusText;
+    public GameObject selectTargetPanel;
 
-    void Start()
+    public void HSM_Start()
     {
         heroIndex = 0;
-        currentPhase = HeroPhase.PLANNING;
+        currentPhase = HeroPhase.START;
         for(int i = 0; i < BSM.heroList.Count; i++)
         {
             createNameplate(BSM.getHeroNamePlate(i));
@@ -110,10 +120,12 @@ public class HeroStateMachine : MonoBehaviour
     {
         Debug.Log("Attack Button");
         
-        BaseChar enemy = enemyGameObject.GetComponent<BaseChar>();
+        //BaseChar enemy = enemyGameObject.GetComponent<BaseChar>();
         
         //Adds basic attack to action queue which will run when all charcters have acted
-        AddActionQueue(hero, hero.basicAttack, enemy, "ATTACK");
+        //AddActionQueue(hero, hero.basicAttack, enemy, "ATTACK");
+
+        startTargeting(hero.basicAttack, "Attack");
     }
 
     public void defendButton()
@@ -141,6 +153,7 @@ public class HeroStateMachine : MonoBehaviour
     }
     #endregion
     
+
     public void createNameplate(string newText)
     {
         GameObject newNameplate = Instantiate(BSM.nameplatePrefab, BSM.nameplateParent);
@@ -154,7 +167,6 @@ public class HeroStateMachine : MonoBehaviour
 
         BSM.playerNameplates.Add(plate);
     }
-
 
     //Adds the target of the action, what the action is, the hero state machine, and a string to store for the status
     public void AddActionQueue(BaseChar H, BaseAction A, BaseChar T, string S)
@@ -173,5 +185,35 @@ public class HeroStateMachine : MonoBehaviour
         yield return BSM.StartCoroutine(BSM.ExecuteActions());
 
         currentPhase = HeroPhase.END;
+    }
+
+    public void startTargeting(BaseAction act, string statusTxt)
+    {
+        selectTargetPanel.SetActive(true);
+        pendingAction = act;
+        isTargeting = true;
+        pendingStatusText = statusTxt;
+
+        Debug.Log("Select a target!");
+    }
+
+    public void selectTarget(BaseChar enemy)
+    {
+        if (isTargeting)
+        {
+            isTargeting = false;
+
+            AddActionQueue(hero, pendingAction, enemy, pendingStatusText);
+
+            pendingAction = null;
+            pendingStatusText = "";
+            selectTargetPanel.SetActive(false);
+
+            Debug.Log("Target selected: " + enemy.name);
+        }
+        else
+        {
+            Debug.Log("clicked picture");
+        }
     }
 }

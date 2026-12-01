@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Unity.Mathematics;
 using UnityEditorInternal;
 using UnityEngine;
@@ -12,11 +13,17 @@ public class PlayerController : MonoBehaviour
     Vector3 currGridPos;//Current position
     Vector3 targetRotation;
 
+    EncounterController EC;
+
+    public int step = 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         currGridPos = Vector3Int.RoundToInt(transform.position);
         targetGridPos = currGridPos;
+        step = 0;
+        EC = FindFirstObjectByType<EncounterController>();
     }
 
     private void FixedUpdate()
@@ -28,10 +35,20 @@ public class PlayerController : MonoBehaviour
     {
         if (!WallInTarget)
         {
-            currGridPos = targetGridPos;
+            if (currGridPos != targetGridPos)
+            {
+               //TODO: Random Encounter
+               step = EC.randomEncounter(step);
+               currGridPos = targetGridPos;
+            }
+            else
+            {
+                //Standing still
+            }
         } else
         {
             targetGridPos = currGridPos;
+            step--;
             //TODO: Bounce against wall or make sound
         }
 
@@ -74,10 +91,10 @@ public class PlayerController : MonoBehaviour
     #region Player Move Functions
     public void RotateLeft() { if (AtRest) targetRotation -= Vector3.up * 90f; }
     public void RotateRight() { if (AtRest) targetRotation += Vector3.up * 90f; }
-    public void MoveForward() { if (AtRest) targetGridPos += transform.forward; }
-    public void MoveBack() { if (AtRest) targetGridPos -= transform.forward; }
-    public void MoveLeft() { if (AtRest) targetGridPos -= transform.right; }
-    public void MoveRight() { if (AtRest) targetGridPos += transform.right; }
+    public void MoveForward() { if (AtRest) targetGridPos += transform.forward; step++;}
+    public void MoveBack() { if (AtRest) targetGridPos -= transform.forward; step++;}
+    public void MoveLeft() { if (AtRest) targetGridPos -= transform.right; step++;}
+    public void MoveRight() { if (AtRest) targetGridPos += transform.right; step++;}
     public void Run() {skipMove = true;}
     public void Slow() {skipMove = false;}
     #endregion
@@ -95,9 +112,4 @@ public class PlayerController : MonoBehaviour
         }
     }
     
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

@@ -25,7 +25,7 @@ public class RunAction : BaseAction
         }
         avgEnemySpeed /= bsm.enemyList.Count;
         
-        float runChance = 60f * ((float)user.speed/avgEnemySpeed);
+        float runChance = 80f * ((float)user.speed/avgEnemySpeed);
         
         if (rand >= 1 && rand <= runChance)
         {

@@ -35,17 +35,26 @@ public class BattleStateMachine : MonoBehaviour
     public TMP_Text battleText;
     public GameObject combatCanvas;
     public GameObject combatObjects;
+    public GameObject player;
 
+    public HeroStateMachine HSM;
 
-    void Start()
+    public void battleBegin()
     {
-        //TODO: Change the battle start to allow for enemy ambush encounters
+        player.GetComponent<PlayerInput>().canMove = false;
+        
         battleState = BattleStates.HERO;
 
-        //TODO: Add heros and enemies in battle to a list
-        //
-        
+        GameObject[] heroes = GameObject.FindGameObjectsWithTag("Hero");
 
+        foreach (GameObject h in heroes)
+        {
+            heroList.Add(h.GetComponent<BaseChar>());
+        }
+
+        //TODO: add enemy images here
+
+        HSM.HSM_Start();
     }
 
     public void handle_states(BattleStates new_state)
@@ -173,7 +182,7 @@ public class BattleStateMachine : MonoBehaviour
     }
 
     public void exitCombat()
-    {
+    {   
         //Destroy player text panels
         foreach(PlayerNameplate PN in playerNameplates)
         {
@@ -181,10 +190,17 @@ public class BattleStateMachine : MonoBehaviour
         }
         playerNameplates.Clear();
 
+        foreach (BaseChar H in heroList)
+        {
+            //Destroy(H.gameObject);
+        }
+        heroList.Clear();
+
         //Hide Combat Canvas
         combatCanvas.SetActive(false);
 
         //Destroy Enemey (Save Exp before this or give from here)
+        //TODO: Clean up enemy icons
         foreach (BaseChar E in enemyList)
         {
             Destroy(E.gameObject);
@@ -193,6 +209,10 @@ public class BattleStateMachine : MonoBehaviour
 
         //Hide Combat Objects
         combatObjects.SetActive(false);
+
+        //Abillity to move again
+        player.GetComponent<PlayerInput>().canMove = true;
+
         Debug.Log("Exited combat");
     }
 }

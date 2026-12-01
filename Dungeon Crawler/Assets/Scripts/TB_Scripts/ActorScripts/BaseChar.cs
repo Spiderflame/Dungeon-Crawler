@@ -1,10 +1,14 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.UI;
 
 [System.Serializable]
 public class BaseChar : MonoBehaviour
 {
     public string charName;
+
+    //TODO: add images for charcter/enemy art
+    public Sprite mainImage;
     
     #region Stats
     //Total and current HP/MP
