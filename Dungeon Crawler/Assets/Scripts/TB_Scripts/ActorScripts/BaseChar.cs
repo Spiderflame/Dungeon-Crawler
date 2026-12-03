@@ -26,6 +26,7 @@ public class BaseChar : MonoBehaviour
     #endregion
 
     public string status = "";//only used for Heros
+    public int numOfEnemy = 1; //Used for enemy counts
     public bool isDead = false;
     public bool isBlocking = false; //halves damage if is blocking
 
@@ -52,6 +53,8 @@ public class BaseChar : MonoBehaviour
     public DefendAction baseDefend = ActionDatabase.defend;
     public RunAction baseRun = ActionDatabase.runAway;
 
+    public EnemyGroupUI enemyGroupUI;
+
     public void takeDamage(float damageAmount)
     {
         if (!isBlocking)
@@ -68,6 +71,17 @@ public class BaseChar : MonoBehaviour
             isDead = true;
             status = "DEAD";
             currHP = 0;
+        }
+
+        if (numOfEnemy > 0)
+        {
+            int remainingEnemies = Mathf.CeilToInt(currHP / baseHP);
+
+            while (numOfEnemy > remainingEnemies)
+            {
+                enemyGroupUI.RemoveEnemyIcon(this);
+                numOfEnemy--;
+            }
         }
     }
 

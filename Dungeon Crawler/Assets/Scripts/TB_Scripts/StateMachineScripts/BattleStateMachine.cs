@@ -38,6 +38,7 @@ public class BattleStateMachine : MonoBehaviour
     public GameObject player;
 
     public HeroStateMachine HSM;
+    public EnemyGroupUI EGUI;
 
     public void battleBegin()
     {
@@ -166,6 +167,7 @@ public class BattleStateMachine : MonoBehaviour
 
             yield return new WaitUntil(() => dialougeBox.GetComponent<DialougeScript>().getTextDone());
 
+            Debug.Log("EXECUTING: " + CA.user.charName);
             CA.action.Execute(CA.user, CA.target);
             
             queuedActionList.Remove(CA);
@@ -201,6 +203,8 @@ public class BattleStateMachine : MonoBehaviour
 
         //Destroy Enemey (Save Exp before this or give from here)
         //TODO: Clean up enemy icons
+        EGUI.ClearEnemyUI();
+
         foreach (BaseChar E in enemyList)
         {
             Destroy(E.gameObject);

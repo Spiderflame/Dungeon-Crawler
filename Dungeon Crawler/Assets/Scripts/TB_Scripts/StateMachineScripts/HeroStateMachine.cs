@@ -190,6 +190,7 @@ public class HeroStateMachine : MonoBehaviour
     public void startTargeting(BaseAction act, string statusTxt)
     {
         selectTargetPanel.SetActive(true);
+        ABPanel.SetActive(false);
         pendingAction = act;
         isTargeting = true;
         pendingStatusText = statusTxt;
@@ -208,6 +209,7 @@ public class HeroStateMachine : MonoBehaviour
             pendingAction = null;
             pendingStatusText = "";
             selectTargetPanel.SetActive(false);
+            ABPanel.SetActive(true);
 
             Debug.Log("Target selected: " + enemy.name);
         }

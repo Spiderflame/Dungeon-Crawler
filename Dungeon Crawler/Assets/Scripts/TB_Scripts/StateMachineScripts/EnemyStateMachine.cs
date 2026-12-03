@@ -8,6 +8,7 @@ public class EnemyStateMachine : MonoBehaviour
     public BattleStateMachine BSM;
     public BaseChar enemy;
     public int enemyIndex;
+    public int enemyNum; //Makes turns keep going for number of enemies
 
     public enum EnemyPhase
     {
@@ -24,6 +25,7 @@ public class EnemyStateMachine : MonoBehaviour
     {
         enemyIndex = 0;
         currentPhase = EnemyPhase.START;
+        enemyNum = 0;
     }
 
     void Update()
@@ -33,7 +35,8 @@ public class EnemyStateMachine : MonoBehaviour
             {
                 case(EnemyPhase.START):
                     enemyIndex = 0;
-                    enemy = BSM.heroList[enemyIndex];
+                    enemyNum = 1;
+                    enemy = BSM.enemyList[enemyIndex];
                     currentPhase = EnemyPhase.EXECUTE;
                 break;
                 case(EnemyPhase.EXECUTE):
@@ -43,6 +46,8 @@ public class EnemyStateMachine : MonoBehaviour
                         currentPhase = EnemyPhase.PLANNING;
                         Debug.Log("Out of list");
                         Debug.Log(enemyIndex);
+                        enemyNum = 1;
+                        StartCoroutine(executeEnemyTurn());
                     }
                     else
                     {
@@ -51,12 +56,22 @@ public class EnemyStateMachine : MonoBehaviour
                         {
                             Debug.Log(enemy.charName + " is dead");
                             enemyIndex++;
+                            enemyNum = 1;
                         }
                         else
                         {
                             Debug.Log(enemy.charName + "'s turn!");
+                            Debug.Log("QUEUING: " + enemy.charName + " #" + enemyNum);
                             ChooseAction();
-                            enemyIndex++;
+                            if (enemyNum < enemy.numOfEnemy)
+                            {
+                                enemyNum++;
+                            }
+                            else
+                            {
+                                enemyIndex++;
+                                enemyNum = 1;
+                            }
                         }
                         //TODO: Prevent if all players are dead
                         //TODO: Seperate action and target
@@ -92,10 +107,10 @@ public class EnemyStateMachine : MonoBehaviour
         //Debug.Log(enemy.charName + " has choosen " + currAction.actionName + " on " + target.charName);
         
         BSM.queuedActionList.Add(new QueuedAction(enemy, currAction, target));
+        Debug.Log("QUEUE SIZE: " + BSM.queuedActionList.Count);
         
         //currAction.Execute(enemy, target);
         //Debug.Log("Choosing action...");
-        StartCoroutine(executeEnemyTurn());
         BSM.updateNameplate();
     }
 
@@ -103,6 +118,8 @@ public class EnemyStateMachine : MonoBehaviour
     {
 
         yield return BSM.StartCoroutine(BSM.ExecuteActions());
+
+        BSM.updateNameplate();
 
         currentPhase = EnemyPhase.END;
     }

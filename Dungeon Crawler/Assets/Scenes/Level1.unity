@@ -2069,7 +2069,7 @@ MonoBehaviour:
   currMP: 0
   mind: 0
   body: 10
-  speed: 1
+  speed: 100
   level: 0
   status: 
   isDead: 0
@@ -6344,6 +6344,10 @@ PrefabInstance:
       propertyPath: HSM
       value: 
       objectReference: {fileID: 2053637891}
+    - target: {fileID: 8969130330028771025, guid: c3c227bd3421c6149b0db50860ae145f, type: 3}
+      propertyPath: EGUI
+      value: 
+      objectReference: {fileID: 2095663227}
     - target: {fileID: 8969130330028771025, guid: c3c227bd3421c6149b0db50860ae145f, type: 3}
       propertyPath: player
       value: 
