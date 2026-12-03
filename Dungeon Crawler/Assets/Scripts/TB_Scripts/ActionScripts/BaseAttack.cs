@@ -83,12 +83,14 @@ public class BaseAttack : BaseAction
         Debug.Log("Damage: " + damage);
         if (attackHits(user, target))
         {
+            actionResult = target.charName + " took " + damage + " damage!";
             target.takeDamage(damage);
             Debug.Log("Target HP Left: " + target.currHP);
         }
         else
         {
             Debug.Log("Attack Missed");
+            actionResult = user.charName + " missed " + target.charName + "!";
         }
     }
 }

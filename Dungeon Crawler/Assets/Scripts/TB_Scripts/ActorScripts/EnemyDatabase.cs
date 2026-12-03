@@ -33,8 +33,24 @@ public static class EnemyDatabase
         ch.currMP = ch.baseMP;
         ch.status = "wait";
 
-        ch.actions.Add(ActionDatabase.basicBash);
+        ch.actions.Add(ActionDatabase.basicSlash);
         ch.actions.Add(ActionDatabase.hotBreath);
         ch.actions.Add(ActionDatabase.coldTouch);
+    }
+
+    public static void Minoutaur(BaseChar ch)
+    {
+        ch.charName = "Minoutaur";
+        ch.mind = 15;
+        ch.body = 35;
+        ch.speed = 5;
+        ch.level = 20;
+        ch.baseHP = 200;
+        ch.currHP = ch.baseHP;
+        ch.baseMP = 50;
+        ch.currMP = ch.baseMP;
+        ch.status = "wait";
+
+        ch.actions.Add(ActionDatabase.basicBash);
     }
 }

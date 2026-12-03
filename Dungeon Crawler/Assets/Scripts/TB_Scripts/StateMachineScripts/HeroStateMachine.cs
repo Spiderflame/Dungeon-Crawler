@@ -125,7 +125,7 @@ public class HeroStateMachine : MonoBehaviour
         //Adds basic attack to action queue which will run when all charcters have acted
         //AddActionQueue(hero, hero.basicAttack, enemy, "ATTACK");
 
-        startTargeting(hero.basicAttack, "Attack");
+        startTargeting(hero.basicAttack, "ATTACK");
     }
 
     public void defendButton()
@@ -149,6 +149,8 @@ public class HeroStateMachine : MonoBehaviour
         Debug.Log("Spell Button");
 
         //TODO: Add opening for spell menu
+        ABPanel.SetActive(false);
+        BSM.magicMenu.OpenMagicMenu(hero.actions);
         //TODO: Add a function which allows selleceted spell to be added to action Queu
     }
     #endregion

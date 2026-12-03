@@ -71,6 +71,8 @@ public class BaseChar : MonoBehaviour
             isDead = true;
             status = "DEAD";
             currHP = 0;
+            numOfEnemy = 0;
+            enemyGroupUI.destroyMainIcon(this);
         }
 
         if (numOfEnemy > 0)
@@ -80,7 +82,6 @@ public class BaseChar : MonoBehaviour
             while (numOfEnemy > remainingEnemies)
             {
                 enemyGroupUI.RemoveEnemyIcon(this);
-                numOfEnemy--;
             }
         }
     }

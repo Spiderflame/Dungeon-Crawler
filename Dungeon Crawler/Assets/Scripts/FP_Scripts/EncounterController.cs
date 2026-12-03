@@ -10,7 +10,7 @@ public class EncounterController : MonoBehaviour
 
     public int randomEncounter(int n)
     {
-        int rand = Random.Range(0,10);
+        int rand = Random.Range(0,15);
 
         if (n > 10)
         {

@@ -6,6 +6,8 @@ public class BaseAction
 
     public string desc;
 
+    public string actionResult;
+
     public BaseAction(string actionName, string desc)
     {
         this.actionName = actionName;
@@ -15,5 +17,10 @@ public class BaseAction
     public virtual void Execute(BaseChar user, BaseChar target)
     {
         Debug.Log(user.name + " -> " + target.name);
+        actionResult = "";
+        if(target == null)
+        {
+            return;
+        }
     }
 }

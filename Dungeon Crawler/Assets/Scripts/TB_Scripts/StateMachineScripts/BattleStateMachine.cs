@@ -39,10 +39,13 @@ public class BattleStateMachine : MonoBehaviour
 
     public HeroStateMachine HSM;
     public EnemyGroupUI EGUI;
+    public MagicMenu magicMenu;
+    public bool ranAway = false;
 
     public void battleBegin()
     {
         player.GetComponent<PlayerInput>().canMove = false;
+        ranAway = false;
         
         battleState = BattleStates.HERO;
 
@@ -78,7 +81,7 @@ public class BattleStateMachine : MonoBehaviour
             break;
             case(BattleStates.LOSE):
                 //Game Over
-                Debug.Log("GAMER OVAR");
+                Debug.Log("GAMER OVER");
                 exitCombat();
             break;
         }
@@ -169,11 +172,28 @@ public class BattleStateMachine : MonoBehaviour
 
             Debug.Log("EXECUTING: " + CA.user.charName);
             CA.action.Execute(CA.user, CA.target);
+
+            if (!string.IsNullOrEmpty(CA.action.actionResult))
+            {
+                string[] resultMessage = { CA.action.actionResult };
+
+                dialougeBox.GetComponent<DialougeScript>().DisplayMessage(resultMessage);
+
+                yield return new WaitUntil(() => dialougeBox.GetComponent<DialougeScript>().getTextDone());
+            }
             
             queuedActionList.Remove(CA);
 
             Debug.Log("Checking win or lose...");
-            winOrLose();
+            if (!ranAway)
+            {
+                winOrLose();
+            }
+            else
+            {
+                StopAllCoroutines();
+                handle_states(BattleStates.WIN);
+            }
             if((battleState != BattleStates.HERO) && (battleState != BattleStates.ENEMY))
             {
                 break;

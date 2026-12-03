@@ -71,7 +71,27 @@ public class EnemyGroupUI : MonoBehaviour
 
         group.enemy.numOfEnemy--;
 
+        if (group.enemy.numOfEnemy <= 0)
+        {
+            Destroy(group.mainImage);
+
+            enemyGroups.Remove(group);
+        }
+
         Debug.Log(enemy.charName + " remaining: " + enemy.numOfEnemy);
+    }
+
+    public void destroyMainIcon(BaseChar enemy)
+    {
+        EnemyGroup group = enemyGroups.Find(g => g.enemy == enemy);
+
+        if (group.mainImage != null)
+        {
+            Destroy(group.mainImage);
+
+            enemyGroups.Remove(group);            
+        }
+        
     }
 }
 
