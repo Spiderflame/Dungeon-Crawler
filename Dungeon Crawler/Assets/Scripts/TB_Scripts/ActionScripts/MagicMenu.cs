@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class MagicMenu : MonoBehaviour
 {
@@ -26,13 +27,23 @@ public class MagicMenu : MonoBehaviour
 
             button.GetComponent<Button>().onClick.AddListener(() => { selectSpell(spl); });
 
-            button.GetComponentInChildren<TextMeshProUGUI>().text = spl.actionName;
+            button.GetComponentInChildren<TextMeshProUGUI>().text = spl.actionName + " " + spl.cost + "mp";
         }
         
     }
 
     public void selectSpell(BaseAction spell)
     {
+        BaseChar caster = bsm.HSM.hero;
+
+        if (caster.currMP < spell.cost)
+        {
+            Debug.Log("Low MP");
+            magicPanel.SetActive(false);
+            bsm.HSM.ABPanel.SetActive(true);
+            return;
+        }
+
         onSpellSelected?.Invoke(spell);
         CloseMagicMenu();
         bsm.HSM.startTargeting(spell, "MAGIC");

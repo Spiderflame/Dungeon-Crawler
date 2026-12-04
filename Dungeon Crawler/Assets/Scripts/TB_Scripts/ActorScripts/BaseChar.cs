@@ -54,6 +54,7 @@ public class BaseChar : MonoBehaviour
     public RunAction baseRun = ActionDatabase.runAway;
 
     public EnemyGroupUI enemyGroupUI;
+    public bool isHero;
 
     public void takeDamage(float damageAmount)
     {
@@ -72,7 +73,12 @@ public class BaseChar : MonoBehaviour
             status = "DEAD";
             currHP = 0;
             numOfEnemy = 0;
-            enemyGroupUI.destroyMainIcon(this);
+
+            if ((enemyGroupUI != null) && !isHero)
+            {
+                enemyGroupUI.destroyMainIcon(this);
+            }
+
         }
 
         if (numOfEnemy > 0)
@@ -81,9 +87,25 @@ public class BaseChar : MonoBehaviour
 
             while (numOfEnemy > remainingEnemies)
             {
-                enemyGroupUI.RemoveEnemyIcon(this);
+                if ((enemyGroupUI != null) && !isHero)
+                {
+                    enemyGroupUI.RemoveEnemyIcon(this);
+                }
+
             }
         }
+    }
+
+    public bool spendMP(float c)
+    {
+        if (currMP < c)
+        {
+            Debug.Log("Not enough MP!");
+            return false;
+        }
+
+        currMP -= c;
+        return true;
     }
 
     public void heal(float healAmount)

@@ -234,6 +234,9 @@ public class BattleStateMachine : MonoBehaviour
         //Hide Combat Objects
         combatObjects.SetActive(false);
 
+        //Delete Qued actions
+        queuedActionList.Clear();
+
         //Abillity to move again
         player.GetComponent<PlayerInput>().canMove = true;
 

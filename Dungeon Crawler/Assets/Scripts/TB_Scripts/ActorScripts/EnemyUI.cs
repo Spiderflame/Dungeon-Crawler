@@ -85,7 +85,7 @@ public class EnemyGroupUI : MonoBehaviour
     {
         EnemyGroup group = enemyGroups.Find(g => g.enemy == enemy);
 
-        if (group.mainImage != null)
+        if (group != null)
         {
             Destroy(group.mainImage);
 

@@ -8,6 +8,8 @@ public class BaseAction
 
     public string actionResult;
 
+    public float cost = 0;
+
     public BaseAction(string actionName, string desc)
     {
         this.actionName = actionName;

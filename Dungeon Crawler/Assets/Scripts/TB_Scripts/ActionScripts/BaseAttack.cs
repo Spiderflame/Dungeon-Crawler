@@ -17,8 +17,6 @@ public class BaseAttack : BaseAction
     public DamageType damageType;
     public float potency; //1-normal, 1.5-light, 2-medium, 2.5-heavy, 3-massive
 
-    public float cost;
-
     public BaseAttack(string actionName, string desc, DamageType damageType, float potency, float cost) :base(actionName, desc)
     {
         this.damageType = damageType;
@@ -79,12 +77,21 @@ public class BaseAttack : BaseAction
     {
         base.Execute(user, target);
 
-        float damage = CalculatePhysAttackDamage(user, target);
+        float damage;
+        if (user.status == "MAGIC")
+        {
+            damage = CalculateMagAttackDamage(user, target);
+        }
+        else
+        {
+            damage = CalculatePhysAttackDamage(user, target);
+        }
         Debug.Log("Damage: " + damage);
         if (attackHits(user, target))
         {
             actionResult = target.charName + " took " + damage + " damage!";
             target.takeDamage(damage);
+            user.spendMP(cost);
             Debug.Log("Target HP Left: " + target.currHP);
         }
         else

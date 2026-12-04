@@ -17,7 +17,7 @@ public class MainHero : BaseChar
         level = 1;
         baseHP = 50;
         currHP = baseHP;
-        baseMP = 10;
+        baseMP = 20;
         currMP = baseMP;
 
         basicAttack = ActionDatabase.basicBash;

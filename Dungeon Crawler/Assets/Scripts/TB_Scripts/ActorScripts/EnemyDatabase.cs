@@ -14,6 +14,7 @@ public static class EnemyDatabase
         ch.baseMP = 10;
         ch.currMP = ch.baseMP;
         ch.status = "wait";
+        ch.isHero = false;
 
         ch.actions.Add(ActionDatabase.basicBash);
         ch.actions.Add(ActionDatabase.hotBreath);
@@ -32,15 +33,16 @@ public static class EnemyDatabase
         ch.baseMP = 10;
         ch.currMP = ch.baseMP;
         ch.status = "wait";
+        ch.isHero = false;
 
         ch.actions.Add(ActionDatabase.basicSlash);
         ch.actions.Add(ActionDatabase.hotBreath);
         ch.actions.Add(ActionDatabase.coldTouch);
     }
 
-    public static void Minoutaur(BaseChar ch)
+    public static void Minotaur(BaseChar ch)
     {
-        ch.charName = "Minoutaur";
+        ch.charName = "Minotaur";
         ch.mind = 15;
         ch.body = 35;
         ch.speed = 5;
@@ -50,6 +52,7 @@ public static class EnemyDatabase
         ch.baseMP = 50;
         ch.currMP = ch.baseMP;
         ch.status = "wait";
+        ch.isHero = false;
 
         ch.actions.Add(ActionDatabase.basicBash);
     }
