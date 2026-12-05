@@ -41,11 +41,16 @@ public class BattleStateMachine : MonoBehaviour
     public EnemyGroupUI EGUI;
     public MagicMenu magicMenu;
     public bool ranAway = false;
+    public int xpGained;
 
     public void battleBegin()
     {
         player.GetComponent<PlayerInput>().canMove = false;
         ranAway = false;
+        foreach(BaseChar e in enemyList)
+        {
+            xpGained += e.expGive * e.numOfEnemy; //Xp gained for defeating all enemies in battle
+        }
         
         battleState = BattleStates.HERO;
 
@@ -77,6 +82,10 @@ public class BattleStateMachine : MonoBehaviour
             case(BattleStates.WIN):
                 //Win Screen
                 Debug.Log("VICTORY");
+                foreach(BaseChar h in heroList)
+                {
+                    h.gainExp(xpGained);
+                }
                 exitCombat();
             break;
             case(BattleStates.LOSE):
@@ -157,6 +166,11 @@ public class BattleStateMachine : MonoBehaviour
             Debug.Log(CA.user.charName + " has choosen " + CA.action + " on " + CA.target);
             Debug.Log(CA.user.charName + "'s speed: " + CA.user.speed);
             
+            Debug.Log("CA is null: " + (CA == null));
+            Debug.Log("CA.user is null: " + (CA?.user == null));
+            Debug.Log("CA.action is null: " + (CA?.action == null));
+            Debug.Log("CA.target is null: " + (CA?.target == null));
+
             string[] m;
             if(CA.user == CA.target){
                 m = new string[] {CA.user.charName + CA.action.desc};
@@ -212,10 +226,6 @@ public class BattleStateMachine : MonoBehaviour
         }
         playerNameplates.Clear();
 
-        foreach (BaseChar H in heroList)
-        {
-            //Destroy(H.gameObject);
-        }
         heroList.Clear();
 
         //Hide Combat Canvas

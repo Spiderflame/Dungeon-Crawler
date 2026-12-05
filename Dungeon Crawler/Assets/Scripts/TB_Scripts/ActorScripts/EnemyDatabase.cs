@@ -6,15 +6,16 @@ public static class EnemyDatabase
     {
         ch.charName = "Skeleton";
         ch.mind = 5;
-        ch.body = 15;
+        ch.body = 10;
         ch.speed = 3;
-        ch.level = 3;
-        ch.baseHP = 50;
+        ch.level = 5;
+        ch.baseHP = 25;
         ch.currHP = ch.baseHP;
         ch.baseMP = 10;
         ch.currMP = ch.baseMP;
         ch.status = "wait";
         ch.isHero = false;
+        ch.expGive = 100;
 
         ch.actions.Add(ActionDatabase.basicBash);
         ch.actions.Add(ActionDatabase.hotBreath);
@@ -25,15 +26,16 @@ public static class EnemyDatabase
     {
         ch.charName = "Goblin";
         ch.mind = 8;
-        ch.body = 10;
+        ch.body = 7;
         ch.speed = 5;
-        ch.level = 3;
-        ch.baseHP = 50;
+        ch.level = 5;
+        ch.baseHP = 30;
         ch.currHP = ch.baseHP;
         ch.baseMP = 10;
         ch.currMP = ch.baseMP;
         ch.status = "wait";
         ch.isHero = false;
+        ch.expGive = 125;
 
         ch.actions.Add(ActionDatabase.basicSlash);
         ch.actions.Add(ActionDatabase.hotBreath);

@@ -56,6 +56,29 @@ public class BaseChar : MonoBehaviour
     public EnemyGroupUI enemyGroupUI;
     public bool isHero;
 
+    public int expGive;
+    public int expHave; //For player amount of exp
+
+    public float hpGrowth;
+    public float mpGrowth;
+
+    public void gainExp(int xp)
+    {
+        expHave += xp;
+    }
+
+    public void levelUp()
+    {
+        expHave -= 500;
+        
+        baseHP += hpGrowth;
+        currHP += hpGrowth;
+        baseMP += mpGrowth;
+        currMP += mpGrowth;
+
+        level++;
+    }
+
     public void takeDamage(float damageAmount)
     {
         if (!isBlocking)
@@ -111,6 +134,11 @@ public class BaseChar : MonoBehaviour
     public void heal(float healAmount)
     {
         currHP += healAmount;
+
+        if(currHP > baseHP)
+        {
+            currHP = baseHP;
+        }
     }
 
     public float getResistance(BaseAttack.DamageType element)

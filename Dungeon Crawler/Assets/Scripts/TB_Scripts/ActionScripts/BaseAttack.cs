@@ -1,7 +1,3 @@
-using System.Net;
-using JetBrains.Annotations;
-using NUnit.Framework;
-using Unity.VectorGraphics;
 using UnityEngine;
 
 public class BaseAttack : BaseAction

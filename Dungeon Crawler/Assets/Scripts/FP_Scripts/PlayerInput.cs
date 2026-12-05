@@ -23,14 +23,21 @@ public class PlayerInput : MonoBehaviour
     public BaseChar h;
     public int hIndex;
 
-    GameObject[] hList;
+    public BaseChar[] hList;
 
     public GameObject arrowStat;
 
     private void Awake()
     {
         controller = GetComponent<PlayerController>();
-        hList = GameObject.FindGameObjectsWithTag("Hero");
+        GameObject[] h = GameObject.FindGameObjectsWithTag("Hero");
+
+        hList = new BaseChar[h.Length];
+
+        for (int i = 0; i < h.Length; i++)
+        {
+            hList[i] = h[i].GetComponent<BaseChar>();
+        }
 
     }
 
@@ -82,7 +89,7 @@ public class PlayerInput : MonoBehaviour
         {
             hIndex = hList.Length - 1;
         }
-        h = hList[hIndex].GetComponent<BaseChar>();
+        h = hList[hIndex];
         CS_UI.DisplayCharacter(h);
     }
 
@@ -93,7 +100,7 @@ public class PlayerInput : MonoBehaviour
         {
             hIndex = 0;
         }
-        h = hList[hIndex].GetComponent<BaseChar>();
+        h = hList[hIndex];
         CS_UI.DisplayCharacter(h);
     }
 }

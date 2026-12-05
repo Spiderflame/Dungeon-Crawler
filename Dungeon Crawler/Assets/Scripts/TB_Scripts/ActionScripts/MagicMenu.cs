@@ -46,7 +46,15 @@ public class MagicMenu : MonoBehaviour
 
         onSpellSelected?.Invoke(spell);
         CloseMagicMenu();
-        bsm.HSM.startTargeting(spell, "MAGIC");
+
+        if (spell is BaseHeal heal && heal.partyWide)
+        {
+            bsm.HSM.selectAllTargets(spell, "MAGIC", bsm.heroList);
+        }
+        else
+        {
+            bsm.HSM.startTargeting(spell, "MAGIC");
+        }
     }
 
     public void CloseMagicMenu()

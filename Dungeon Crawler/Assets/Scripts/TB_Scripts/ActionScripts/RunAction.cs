@@ -30,7 +30,6 @@ public class RunAction : BaseAction
         if (rand >= 1 && rand <= runChance)
         {
             bsm.ranAway = true;
-            bsm.exitCombat();
             Debug.Log("Ran from combat");
         }
     }

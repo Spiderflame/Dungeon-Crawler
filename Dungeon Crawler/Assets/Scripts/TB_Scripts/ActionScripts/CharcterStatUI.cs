@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Unity.VisualScripting;
 
 public class CharcterStatUI : MonoBehaviour
 {
@@ -18,7 +19,7 @@ public class CharcterStatUI : MonoBehaviour
 
         charaInfo.text = $"Name: {character.charName}\n";
         charaInfo.text += $"Level: {character.level}\n";
-        charaInfo.text += $"Next Lv: 500\n";
+        charaInfo.text += $"Next Lv: {character.expHave}\n";
         charaInfo.text += $"{character.currHP} / {character.baseHP}\n";
         charaInfo.text += $"{character.currMP} / {character.baseMP}";
 
@@ -32,19 +33,46 @@ public class CharcterStatUI : MonoBehaviour
 
     public void addMind()
     {
-        chara.mind++;
+        if (chara.expHave >= 500)
+        {
+            chara.levelUp();
+            chara.mind++;
+        }
+        else
+        {
+            Debug.Log("Not enough EXP");
+        }
+
         DisplayCharacter(chara);
     }
 
     public void addBody()
     {
-        chara.body++;
+        if (chara.expHave >= 500)
+        {
+            chara.levelUp();
+            chara.body++;
+        }
+        else
+        {
+            Debug.Log("Not enough EXP");
+        }
+        
         DisplayCharacter(chara);
     }
 
     public void addSpeed()
     {
-        chara.speed++;
+        if (chara.expHave >= 500)
+        {
+            chara.levelUp();
+            chara.speed++;
+        }
+        else
+        {
+            Debug.Log("Not enough EXP");
+        }
+
         DisplayCharacter(chara);
     }
 }

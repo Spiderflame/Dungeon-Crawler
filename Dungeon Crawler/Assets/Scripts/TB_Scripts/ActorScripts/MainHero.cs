@@ -11,14 +11,17 @@ public class MainHero : BaseChar
     public void initialize()
     {
         charName = "Protag";
-        mind = 1;
-        body = 1;
-        speed = 1;
-        level = 1;
-        baseHP = 50;
+        mind = 4;
+        body = 3;
+        speed = 3;
+        level = 9;
+        baseHP = 100;
         currHP = baseHP;
         baseMP = 20;
         currMP = baseMP;
+        expHave = 0;
+        hpGrowth = 20;
+        mpGrowth = 15;
 
         basicAttack = ActionDatabase.basicBash;
 

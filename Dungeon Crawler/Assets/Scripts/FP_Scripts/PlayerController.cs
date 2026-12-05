@@ -1,6 +1,3 @@
-using System.Security.Cryptography;
-using Unity.Mathematics;
-using UnityEditorInternal;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -15,6 +12,11 @@ public class PlayerController : MonoBehaviour
 
     EncounterController EC;
 
+    PlayerInput playerInput;
+
+    public float interactRange = 1.2f;
+    BaseObject nearbyHealObject;
+
     public int step = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -24,11 +26,43 @@ public class PlayerController : MonoBehaviour
         targetGridPos = currGridPos;
         step = 0;
         EC = FindFirstObjectByType<EncounterController>();
+        playerInput = GetComponent<PlayerInput>();
     }
 
     private void FixedUpdate()
     {
         MovePlayer();
+    }
+
+    void Update()
+    {
+        CheckNearbyObjects();
+
+        if (Input.GetKeyDown(KeyCode.H))
+        {
+            if (nearbyHealObject != null && playerInput != null)
+            {
+                nearbyHealObject.HealParty(playerInput.hList);
+            }
+        }
+    }
+
+    void CheckNearbyObjects()
+    {
+        nearbyHealObject = null;
+
+        Collider[] hits = Physics.OverlapSphere(transform.position, interactRange);
+
+        foreach (Collider hit in hits)
+        {
+            BaseObject obj = hit.GetComponentInParent<BaseObject>();
+
+            if (obj != null && obj.canHeal)
+            {
+                nearbyHealObject = obj;
+                break;
+            }
+        }
     }
 
     void MovePlayer()
@@ -37,7 +71,6 @@ public class PlayerController : MonoBehaviour
         {
             if (currGridPos != targetGridPos)
             {
-               //TODO: Random Encounter
                step = EC.randomEncounter(step);
                currGridPos = targetGridPos;
             }

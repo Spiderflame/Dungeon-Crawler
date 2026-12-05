@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using TMPro;
 using UnityEngine.UIElements;
+using System.Collections.Generic;
 
 public class HeroStateMachine : MonoBehaviour
 {
@@ -140,7 +141,6 @@ public class HeroStateMachine : MonoBehaviour
     {
         Debug.Log("Run Button");
     
-        //TODO: add run functionality
         AddActionQueue(hero, hero.baseRun, hero, "ESCAPE");
     }
     
@@ -148,10 +148,8 @@ public class HeroStateMachine : MonoBehaviour
     {
         Debug.Log("Spell Button");
 
-        //TODO: Add opening for spell menu
         ABPanel.SetActive(false);
         BSM.magicMenu.OpenMagicMenu(hero.actions);
-        //TODO: Add a function which allows selleceted spell to be added to action Queu
     }
     #endregion
     
@@ -219,5 +217,12 @@ public class HeroStateMachine : MonoBehaviour
         {
             Debug.Log("clicked picture");
         }
+    }
+
+    public void selectAllTargets(BaseAction act, string statusTxt, List<BaseChar> targets)
+    {
+        AddActionQueue(hero, act, hero, statusTxt);
+
+        ABPanel.SetActive(true);
     }
 }

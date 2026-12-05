@@ -16,4 +16,6 @@ public static class ActionDatabase
     public static DefendAction defend = new DefendAction("Defnd", " braces self");
 
     public static RunAction runAway = new RunAction("Run", " tries to run away");
+
+    public static BaseHeal groupHeal = new BaseHeal("Group Heal", " Restores HP to the entire party " ,1.2f, 10f,true);
 }
